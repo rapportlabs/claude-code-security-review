@@ -65,7 +65,7 @@ class ClaudeAPIClient:
             Tuple of (success, error_message)
         """
         try:
-            validation_model = self.model if self.use_bedrock else "claude-3-5-haiku-20241022"
+            validation_model = self.model if self.use_bedrock else "bedrock-claude-haiku-latest"
             self.client.messages.create(
                 model=validation_model,
                 max_tokens=10,
