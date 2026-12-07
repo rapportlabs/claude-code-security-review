@@ -65,7 +65,10 @@ class ClaudeAPIClient:
             Tuple of (success, error_message)
         """
         try:
-            validation_model = self.model if self.use_bedrock else "claude-3-5-haiku-20241022"
+            # LiteLLM 경로의 연결 확인은 사내 LiteLLM 별칭을 쓴다.
+            # 업스트림 기본값 claude-3-5-haiku-20241022 는 LiteLLM에서 실패해
+            # 오탐 필터가 조용히 꺼졌다.
+            validation_model = self.model if self.use_bedrock else "bedrock-claude-haiku-latest"
             self.client.messages.create(
                 model=validation_model,
                 max_tokens=10,
